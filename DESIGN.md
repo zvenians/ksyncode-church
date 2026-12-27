@@ -7,9 +7,10 @@ Tujuan utama layar depan adalah membantu orang yang baru datang memilih ibadah. 
 - https://github.com/ngwessels/opensource-church-websites sebagai direktori pembanding open source.
 - https://github.com/miqdadbadjuber/anti-slop untuk peninjauan visual, bahasa, kode dan perilaku mobile.
 
-## Laporan
+## Laporan revisi editorial
 
-- Hard gate — PARTIAL. Navigasi, filter, detail kegiatan, dialog, simpan/hapus, unduhan ICS dan TXT serta simulasi diuji di Chromium pada 390 dan 1440 px. Lebar halaman awal diperiksa juga di 320 dan 768 px. Belum ada pengukuran kontras per piksel untuk semua foto, pengujian setiap kombinasi kontrol, Safari fisik atau pembaca layar.
-- Purpose — PASS. DM Sans tebal dan rapat menjaga sapaan dua baris. Aksen hijau limau menghubungkan simbol salib, garis sapaan dan tindakan utama. Lapisan gelap memisahkan teks dari cahaya panggung. Jadwal mengikuti pola warta jemaat dengan tanggal dan jam sejajar. Latar kertas dan ruang antarbagian membedakan fungsi tanpa deretan kartu.
-- Liveliness — PASS. Gerak sedang, kepadatan tinggi di jadwal, rendah di sambutan. Crossfade mengikuti pilihan foto dan sapuan jari, panel dari samping menjaga posisi baca, reduced motion mematikan transisi.
-- Honesty — PASS. Tidak ada angka pencapaian, testimoni, rekening atau alamat karangan yang ditawarkan sebagai data resmi. Halaman mencantumkan status demo dan sumber materi pihak ketiga.
+- Arah visual (PASS). Judul Newsreader dan teks DM Sans tegak memakai warna tanah dari foto senja. Sapaan di tengah mengikuti posisi kelompok di bukit. Foto memudar ke warna kertas agar kontrol punya latar terang. Lapisan bawah gelap untuk jam ibadah. Simbol salib dengan sinar pagi dipakai kembali di panel doa.
+- Tata letak (PASS). Agenda mengelompokkan jam menurut hari. Foto kapel dan panduan kunjungan tetap di sisi kiri pada layar besar. Undangan makan bersama menjadi jeda visual sebelum daftar isi khotbah. Formulir doa diutamakan di atas layanan lain pada ponsel.
+- Gerak (PASS). Foto berganti atas permintaan, garis posisi dan panel samping mengikuti tindakan pembaca. Preferensi pengurangan gerakan dihormati.
+- Pengujian (PARTIAL). Chromium pada 320, 390, 768, 1024, 1366 dan 1440 piksel tanpa overflow horizontal halaman utama. Skenario interaksi desktop dan ponsel simulasi mencakup menu, dialog, filter, jadwal pribadi, unduhan ICS, pencarian, catatan, simulasi persembahan dan tiga foto utama. Belum diuji pada Safari fisik, pembaca layar atau pengukuran kontras setiap piksel.
+- Kejujuran konten (PASS). Contoh lokasi dan kegiatan, batas fitur, lisensi font dan sumber foto didokumentasikan. Tidak ada data donasi atau testimoni rekaan.

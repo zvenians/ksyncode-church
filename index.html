@@ -2,18 +2,25 @@
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ksyncode Church · Gereja di Balikpapan | Demo portofolio</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ksyncode Church · Balikpapan | Demo portofolio</title>
     <meta
       name="description"
-      content="Demo gereja ksyncode. Temukan jadwal ibadah Minggu, kelompok kecil, renungan dan kegiatan di Balikpapan."
+      content="Rencanakan kunjungan hari Minggu, temukan kelompok kecil dan baca catatan khotbah di demo gereja ksyncode Balikpapan."
     />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#201b13" />
+    <meta name="theme-color" content="#fcf6ec" />
     <link
       rel="preload"
+      href="news.woff2"
       as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
       href="dm.woff2"
+      as="font"
       type="font/woff2"
       crossorigin
     />
@@ -26,13 +33,13 @@
         <symbol id="arrow" viewBox="0 0 24 24">
           <path d="M3 12h18m-8-8 8 8-8 8" />
         </symbol>
-        <symbol id="pin" viewBox="0 0 24 24">
-          <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0" />
-          <circle cx="12" cy="10" r="2.8" />
-        </symbol>
-        <symbol id="cal" viewBox="0 0 24 24">
-          <rect x="3" y="5" width="18" height="16" rx="3" />
-          <path d="M3 10h18M8 3v4m8-4v4" />
+        <symbol id="mark" viewBox="0 0 64 64">
+          <g stroke-width="2.5">
+            <path
+              d="M32 1v10m10-8-3 9m13-4-7 8m14 1-10 5m13 6-10 1m9 10-10-3m6 13-9-7M22 3l3 9M12 8l7 8M5 17l10 5M2 28l10 1M3 39l10-3M7 49l9-7"
+            />
+            <path d="M32 18v42m-11-31h22" stroke-width="5" />
+          </g>
         </symbol>
       </defs>
     </svg>
@@ -40,64 +47,40 @@
       <section class="hero" id="awal">
         <img
           class="scene active"
-          src="img/3.webp"
+          src="img/1.webp"
           width="1920"
-          height="1277"
-          alt="Tangan terangkat di tengah jemaat"
+          height="1280"
           fetchpriority="high"
+          alt="Empat teman berangkulan di bukit saat matahari terbenam"
         />
         <header>
-          <a href="#awal" class="brand"
-            ><svg viewBox="0 0 46 46" aria-hidden="true">
-              <path
-                d="M19 1h8v13L38 4l5 6-10 9h12v8H28v18h-9V27H1v-8h12L3 10l5-6 11 10Z"
-                fill="currentColor"
-                stroke="none"
-              /></svg
-            >ksyncode<span>church</span></a
-          >
           <nav>
             <button data-page="about">Tentang kami</button
-            ><a href="#agenda">Agenda</a><a href="#komunitas">Komunitas</a
-            ><a href="#firman">Khotbah</a>
+            ><a href="#agenda">Agenda</a><a href="#komunitas">Komunitas</a>
           </nav>
+          <a class="brand" href="#awal"
+            ><svg aria-hidden="true"><use href="#mark" /></svg
+            ><span>ksyncode<small>church</small></span></a
+          >
           <div class="tools">
-            <button class="border" data-page="pray">Minta doa</button
-            ><button aria-label="Buka menu" data-page="menu" class="burger">
-              <svg viewBox="0 0 30 24"><path d="M1 8h28M1 16h28" /></svg>
+            <a href="#firman">Khotbah</a
+            ><button data-page="pray">Minta doa</button
+            ><button class="burger" data-page="menu" aria-label="Buka menu">
+              <svg viewBox="0 0 28 24"><path d="M1 8h26M1 16h26" /></svg>
             </button>
           </div>
         </header>
-        <div class="intro">
-          <div class="place">
-            <svg><use href="#pin" /></svg> Balikpapan, Indonesia
-          </div>
-          <h1>
-            Selamat<br /><span
-              >pulang<b>.</b
-              ><svg
-                viewBox="0 0 400 42"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  fill="currentColor"
-                  stroke="none"
-                  d="M2 33Q156 -7 350 8L345 10L397 17Q231 8 97 29L125 22L9 40Z"
-                /></svg
-            ></span>
-          </h1>
-          <p>
-            Baru pertama kali datang atau sudah lama nggak ke gereja? Ada tempat
-            buat kamu di sini.
-          </p>
+        <div class="welcome">
+          <div class="place">Gereja Kristen di Balikpapan</div>
+          <h1>Selamat pulang.</h1>
           <div class="actions">
             <button class="primary" data-page="visit">
-              Rencanakan kunjungan <svg><use href="#arrow" /></svg></button
+              Kunjungan pertama <svg><use href="#arrow" /></svg></button
             ><button data-page="video">
-              <svg class="play" viewBox="0 0 24 24">
+              <svg viewBox="0 0 30 30">
+                <circle cx="15" cy="15" r="14" />
                 <path
-                  d="M8 5v14l11-7Z"
+                  d="M12 9v12l9-6z"
                   fill="currentColor"
                   stroke="none"
                 /></svg
@@ -105,99 +88,144 @@
             </button>
           </div>
         </div>
-        <div class="controls">
-          <span id="number" aria-live="polite">01</span>
-          <div class="track"></div>
-          03<button class="circle" id="prev" aria-label="Foto sebelumnya">
-            <svg><use href="#arrow" /></svg></button
-          ><button class="circle" id="next" aria-label="Foto berikutnya">
-            <svg><use href="#arrow" /></svg>
+        <div class="base">
+          <a class="sunday" href="#agenda"
+            ><span>Ibadah Minggu <span id="date"></span></span
+            ><strong>09.00 & 17.00 <small>WITA</small></strong></a
+          >
+          <div class="controls">
+            <button id="prev" aria-label="Foto sebelumnya">
+              <svg><use href="#arrow" /></svg></button
+            ><span id="number" aria-live="polite">01</span
+            ><span class="track"></span>03<button
+              id="next"
+              aria-label="Foto berikutnya"
+            >
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="week" id="agenda">
+        <div class="station">
+          <div class="eyebrow">Warta jemaat</div>
+          <h2>Tujuh hari <br />ke depan</h2>
+          <div class="chapel">
+            <img
+              src="img/4.webp"
+              width="1150"
+              height="767"
+              loading="lazy"
+              alt="Ilustrasi ruang ibadah dengan bangku kayu"
+            />
+          </div>
+          <p>
+            Baru pertama kali datang? Temui kami di lobi 15 menit sebelum
+            ibadah.
+          </p>
+          <button class="line" data-page="visit">
+            Panduan ke ksyncode Hall <svg><use href="#arrow" /></svg>
           </button>
         </div>
-      </section>
-      <section class="strip">
-        <div>
-          <svg><use href="#cal" /></svg>
-          <div><small>Ibadah Minggu</small><strong id="date"></strong></div>
-        </div>
-        <div><small>Pagi & sore</small><strong>09.00 & 17.00 WITA</strong></div>
-        <div>
-          <small>Lokasi demo</small><strong>ksyncode Hall, Balikpapan</strong>
-        </div>
-        <a href="#agenda" class="border"
-          >Semua jadwal <svg><use href="#arrow" /></svg
-        ></a>
-      </section>
-      <section id="agenda" class="block">
-        <div class="head">
-          <h2>Pekan ini</h2>
-          <label
-            >Filter agenda<select id="filter">
+        <div class="book">
+          <div class="filters">
+            <select id="filter" aria-label="Filter agenda">
               <option>Semua kegiatan</option>
               <option>Ibadah</option>
               <option>Komunitas</option>
-              <option>Pelayanan</option>
-            </select></label
-          >
+              <option>Pelayanan</option></select
+            ><button data-page="saved">
+              <svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z" /></svg
+              >Jadwal saya
+            </button>
+          </div>
+          <div id="events"></div>
         </div>
-        <div id="events"></div>
-        <button class="line" data-page="saved">Lihat jadwal saya</button>
       </section>
-      <section id="komunitas" class="split">
-        <img
-          width="1150"
-          height="820"
-          loading="lazy"
-          src="img/10.webp"
-          alt="Obrolan di sekitar meja makan"
-        />
-        <div>
-          <small>Kelompok kecil</small>
-          <h2>Kenalan di<br />meja makan.</h2>
+      <section id="komunitas" class="table">
+        <div class="feast">
+          <img
+            loading="lazy"
+            width="1150"
+            height="767"
+            src="img/10.webp"
+            alt="Makan malam dan obrolan bersama teman"
+          />
+        </div>
+        <div class="invite">
+          <div class="eyebrow">Jumat · 19.00 WITA</div>
+          <h2>
+            Kami sisakan<br />
+            satu kursi<br />buat kamu.
+          </h2>
           <p>
             Setiap Jumat malam, kami bawa makanan untuk dibagi. Kalau baru
-            pulang kerja, datang saja. Kami sisakan sepiring buat kamu.
+            pulang kerja, datang saja. Masih ada waktu untuk makan dan cerita.
           </p>
           <button class="primary" data-page="groups">
-            Cari komunitas <svg><use href="#arrow" /></svg>
+            Cari kelompok kecil <svg><use href="#arrow" /></svg>
           </button>
         </div>
       </section>
-      <section id="firman" class="block">
-        <div class="head">
+      <section id="firman" class="read">
+        <div class="shelf">
           <h2>Catatan khotbah</h2>
-          <input
-            type="search"
-            id="search"
-            placeholder="Cari topik atau ayat"
-            aria-label="Cari topik atau ayat"
-          />
+          <label
+            ><svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><input
+              type="search"
+              id="search"
+              aria-label="Cari topik atau ayat"
+              placeholder="Cari topik atau ayat"
+          /></label>
         </div>
-        <div class="read">
-          <img
-            width="1000"
-            height="740"
-            src="img/6.webp"
-            alt="Membaca Alkitab"
-            loading="lazy"
-          />
+        <div class="library">
           <div id="results"></div>
+          <figure>
+            <img
+              loading="lazy"
+              width="1150"
+              height="767"
+              src="img/6.webp"
+              alt="Alkitab terbuka di pangkuan"
+            />
+            <figcaption>
+              Setelah membaca, kamu bisa menulis refleksi dan mengunduhnya untuk
+              disimpan sendiri.
+            </figcaption>
+          </figure>
         </div>
       </section>
-      <section class="block care">
-        <small>Pelayanan jemaat</small>
-        <h2>Apa yang kamu butuhkan?</h2>
-        <div id="care"></div>
+      <section class="care">
+        <div class="prayer">
+          <svg aria-hidden="true"><use href="#mark" /></svg>
+          <h2>Mau didoakan?</h2>
+          <p>
+            Kalau sulit cerita langsung, kamu bisa mulai dengan menulis beberapa
+            kalimat.
+          </p>
+          <button class="primary" data-page="pray">
+            Tulis pokok doa <svg><use href="#arrow" /></svg></button
+          ><small>Dalam demo ini, tulisanmu tetap di perangkatmu.</small>
+        </div>
+        <div class="other">
+          <div class="eyebrow">Pelayanan lainnya</div>
+          <div id="care"></div>
+        </div>
       </section>
     </main>
     <footer>
-      <a href="#awal">↑ Kembali ke atas</a
-      ><span>ksyncode church · Demo portofolio</span
-      ><button data-page="credits">Tentang demo & foto</button>
+      <a class="brand" href="#awal"
+        ><svg aria-hidden="true"><use href="#mark" /></svg
+        ><span>ksyncode<small>church</small></span></a
+      ><button data-page="credits">Tentang demo & foto</button
+      ><a href="#awal">Kembali ke atas ↑</a>
     </footer>
     <dialog aria-labelledby="title">
       <div class="bar">
-        <small>ksyncode church / demo</small
+        <small>ksyncode church · Demo</small
         ><button aria-label="Tutup" class="circle" id="close">×</button>
       </div>
       <article></article>

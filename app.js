@@ -9,7 +9,7 @@ const photo = (n, alt) =>
 let slide = 0;
 const slides = [$(".scene")];
 for (const [n, alt] of [
-  [1, "Teman bersama saat matahari terbenam"],
+  [3, "Tangan terangkat saat ibadah"],
   [5, "Alkitab di tangan jemaat"],
 ]) {
   const img = new Image(1150, 767);
@@ -173,10 +173,18 @@ $("#date").textContent = fmt(events.find((e) => e.i < 2).date, {
 });
 function list() {
   const f = $("#filter").value;
-  $("#events").innerHTML = events
-    .filter((e) => f === "Semua kegiatan" || e.type === f)
-    .map(eventRow)
-    .join("");
+  const groups = new Map();
+  for (const e of events) {
+    if (f !== "Semua kegiatan" && f !== e.type) continue;
+    const day = fmt(e.date, { weekday: "long" });
+    if (!groups.has(day)) groups.set(day, []);
+    groups.get(day).push(e);
+  }
+  $("#events").innerHTML = Array.from(
+    groups,
+    ([day, items]) =>
+      `<section class="day"><h3>${day}<small>${fmt(items[0].date, { day: "numeric", month: "long" })}</small></h3><div>${items.map((e) => button("e" + e.i, `<span>${e.name}</span><time>${e.h}</time>`)).join("")}</div></section>`,
+  ).join("");
 }
 $("#filter").onchange = list;
 list();
@@ -218,7 +226,7 @@ function search() {
         [title, verse, topic].join(" ").toLowerCase().includes(term)
           ? button(
               "n" + i,
-              `<span><small>${verse} · ${topic}</small>${title}</span>`,
+              `<span class="chapter">0${i + 1}</span><span>${title}<small>${verse} · ${topic}</small></span>`,
             )
           : "",
       )
@@ -234,7 +242,7 @@ const services = [
   ["give", "Persembahan"],
 ];
 const links = (items) => items.map(([k, v]) => button(k, v)).join("");
-$("#care").innerHTML = links(services);
+$("#care").innerHTML = links(services.slice(1));
 const saved = new Set(
   events
     .filter((e) => {
@@ -449,7 +457,7 @@ function pages(k) {
     case "credits":
       show(
         "Tentang demo",
-        '<p>Proyek portofolio ksyncode. Gereja, lokasi, kegiatan dan catatan khotbah adalah contoh. Foto ilustrasi dari Unsplash menampilkan komunitas lain. Font DM Sans.</p><p>Jadwal pilihan tersimpan di browser. Draf doa, konseling dan catatan hanya diunduh saat kamu memilihnya. Tidak ada pembayaran atau pendaftaran resmi.</p><a class="line" href="https://github.com/zvenians/ksyncode-church">Sumber foto dan kode di GitHub</a>',
+        '<p>Proyek portofolio ksyncode. Gereja, lokasi, kegiatan dan catatan khotbah adalah contoh. Foto ilustrasi dari Unsplash menampilkan komunitas lain. Tipografi Newsreader dan DM Sans.</p><p>Jadwal pilihan tersimpan di browser. Draf doa, konseling dan catatan hanya diunduh saat kamu memilihnya. Tidak ada pembayaran atau pendaftaran resmi.</p><a class="line" href="https://github.com/zvenians/ksyncode-church">Sumber foto dan kode di GitHub</a>',
       );
   }
 }
